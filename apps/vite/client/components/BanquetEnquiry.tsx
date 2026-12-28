@@ -1,0 +1,101 @@
+import { useState, type FormEvent } from "react"
+import { Send } from "lucide-react"
+import { waLink } from "../lib/hotel"
+
+const EVENTS = ["Wedding", "Anniversary", "Kitty party", "Corporate conference", "Family celebration"]
+const GUESTS = ["Up to 100", "100–200", "200–300", "300–400"]
+
+function formatDate(value: string) {
+  if (!value) return ""
+  const d = new Date(value + "T00:00:00")
+  return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "long", year: "numeric" })
+}
+
+export default function BanquetEnquiry() {
+  const [eventType, setEventType] = useState("Wedding")
+  const [guests, setGuests] = useState("300–400")
+  const [date, setDate] = useState("")
+  const [name, setName] = useState("")
+  const [mobile, setMobile] = useState("")
+
+  const message = [
+    "Namaste, I would like to enquire about Dignitaries Banquets at Hotel Le Mariet.",
+    "",
+    `Function: ${eventType}`,
+    `Expected guests: ${guests}`,
+    `Preferred date: ${date ? formatDate(date) : "Not fixed yet — please share open dates"}`,
+    `Name: ${name.trim() || "____"}`,
+    `Mobile: ${mobile.trim() || "____"}`,
+    "",
+    "Please confirm availability and the next step.",
+  ].join("\n")
+
+  function send(event: FormEvent) {
+    event.preventDefault()
+    window.open(waLink(message), "_blank", "noopener,noreferrer")
+  }
+
+  return (
+    <form onSubmit={send} aria-labelledby="enquiry-heading" className="bg-primary p-ds-lg text-primary-foreground sm:p-ds-xl">
+      <p className="font-label text-[12px] tracking-[0.24em] text-ring">DATE ENQUIRY</p>
+      <h3 id="enquiry-heading" className="mt-ds-sm font-display text-[32px] leading-[1.1] text-primary-foreground">Check the hall for your date</h3>
+
+      <fieldset className="mt-ds-lg">
+        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Type of function</legend>
+        <div className="mt-ds-sm flex flex-wrap gap-ds-sm">
+          {EVENTS.map((item, index) => (
+            <button
+              key={item}
+              type="button"
+              data-index={index}
+              aria-pressed={eventType === item}
+              onClick={() => setEventType(item)}
+              className="min-h-11 rounded-md border border-primary-foreground/40 px-ds-md font-body text-[15px] text-primary-foreground hover:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-ring aria-pressed:bg-ring aria-pressed:text-primary"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-ds-lg">
+        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Expected guests</legend>
+        <div className="mt-ds-sm grid grid-cols-2 border border-primary-foreground/40 sm:grid-cols-4">
+          {GUESTS.map((item, index) => (
+            <button
+              key={item}
+              type="button"
+              data-index={index}
+              aria-pressed={guests === item}
+              onClick={() => setGuests(item)}
+              className="min-h-12 border-primary-foreground/25 px-ds-sm font-label text-[14px] text-primary-foreground not-last:border-r hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary-foreground aria-pressed:text-primary"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="mt-ds-lg grid grid-cols-1 gap-ds-md sm:grid-cols-2">
+        <div className="ds-field sm:col-span-2">
+          <label htmlFor="enq-date" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Preferred date</label>
+          <input id="enq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="ds-input min-h-12 w-full" />
+        </div>
+        <div className="ds-field">
+          <label htmlFor="enq-name" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Your name</label>
+          <input id="enq-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rajinder Thakur" className="ds-input min-h-12 w-full" />
+        </div>
+        <div className="ds-field">
+          <label htmlFor="enq-mobile" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Mobile</label>
+          <input id="enq-mobile" type="tel" inputMode="tel" autoComplete="tel" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="+91" className="ds-input min-h-12 w-full" />
+        </div>
+      </div>
+
+      <button type="submit" className="mt-ds-xl flex min-h-13 w-full items-center justify-center gap-ds-sm rounded-md bg-ring px-ds-lg font-label text-[15px] font-medium tracking-[0.03em] text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">
+        <Send className="h-4 w-4" aria-hidden="true" />
+        Send enquiry on WhatsApp
+      </button>
+      <p className="mt-ds-md font-body text-[15px] text-primary-foreground/80">Send the date first. The hotel replies directly.</p>
+    </form>
+  )
+}
