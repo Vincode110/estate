@@ -6,9 +6,9 @@ export default function Visit() {
     <section id="visit" aria-labelledby="visit-heading" className="scroll-mt-24 bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-[1520px] grid-cols-1 gap-ds-2xl px-ds-lg py-ds-3xl lg:grid-cols-12 lg:px-ds-2xl">
         <div className="lg:col-span-6">
-          <p className="font-label text-[12px] tracking-[0.24em] text-ring">VISIT</p>
-          <h2 id="visit-heading" className="mt-ds-md font-display text-[44px] leading-[1.04] tracking-[-0.02em] text-primary-foreground xl:text-[72px]">Easy to reach from Chandigarh side.</h2>
-          <p className="mt-ds-lg max-w-[34rem] font-body text-[18px] leading-[1.6] text-primary-foreground/85">On Baddi–Nalagarh Road (NH-105), Kishanpura — approx. 20 km from Chandigarh/Panchkula.</p>
+          <span className="font-display text-[28px] leading-none text-ring">iv.</span>
+          <h2 id="visit-heading" className="mt-ds-md font-display text-[52px] leading-[1] tracking-[-0.02em] text-primary-foreground xl:text-[76px]">Finding us</h2>
+          <p className="mt-ds-lg max-w-[34rem] font-body text-[18px] leading-[1.6] text-primary-foreground/85">Baddi–Nalagarh Road (NH-105), Kishanpura. About 20 km from Chandigarh and Panchkula, with free parking when you arrive.</p>
 
           <div className="mt-ds-xl flex flex-col gap-ds-md sm:flex-row sm:flex-wrap">
             <a href="tel:+919218645030" className="inline-flex min-h-12 items-center justify-center rounded-md bg-ring px-ds-lg font-label text-[14px] font-medium tracking-[0.03em] text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">Call {PHONE_DISPLAY}</a>

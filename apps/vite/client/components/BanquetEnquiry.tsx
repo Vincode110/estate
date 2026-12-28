@@ -37,8 +37,7 @@ export default function BanquetEnquiry() {
 
   return (
     <form onSubmit={send} aria-labelledby="enquiry-heading" className="bg-primary p-ds-lg text-primary-foreground sm:p-ds-xl">
-      <p className="font-label text-[12px] tracking-[0.24em] text-ring">DATE ENQUIRY</p>
-      <h3 id="enquiry-heading" className="mt-ds-sm font-display text-[32px] leading-[1.1] text-primary-foreground">Check the hall for your date</h3>
+      <h3 id="enquiry-heading" className="font-display text-[32px] leading-[1.1] text-primary-foreground">Is the hall free on your date?</h3>
 
       <fieldset className="mt-ds-lg">
         <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Type of function</legend>

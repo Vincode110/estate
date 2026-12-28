@@ -3,75 +3,70 @@ import BanquetEnquiry from "./BanquetEnquiry"
 
 export default function Banquets() {
   return (
-    <section id="banquets" aria-labelledby="banquets-heading" className="scroll-mt-24 pt-ds-3xl">
-      <div className="mx-auto max-w-[1520px] px-ds-lg lg:px-ds-2xl">
-        <div className="grid grid-cols-1 items-end gap-ds-lg lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <p className="font-label text-[12px] tracking-[0.24em] text-accent">DIGNITARIES BANQUETS</p>
-            <p className="mt-ds-sm font-display text-[120px] leading-[0.85] tracking-[-0.04em] text-ring xl:text-[168px]">400</p>
-            <p className="mt-ds-sm font-label text-[13px] tracking-[0.14em] text-muted-foreground">GUESTS · ONE HALL</p>
-          </div>
-          <div className="lg:col-span-8 lg:col-start-5">
-            <h2 id="banquets-heading" className="font-display text-[44px] leading-[1.02] tracking-[-0.02em] text-primary sm:text-[60px] xl:text-[80px]">400 guests. One hall. No last-minute chaos.</h2>
-            <p className="mt-ds-lg max-w-[40rem] font-body text-[18px] leading-[1.6] text-muted-foreground">Weddings, anniversaries, conferences and kitty parties — with rooms upstairs for family and attendees, Passions restaurant for the food, and free parking for every car that arrives.</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative mt-ds-2xl">
-        <div className="aspect-[16/10] w-full overflow-hidden bg-muted lg:aspect-auto lg:h-[820px]">
-          <img
-            src={assetPath("mercury-stock/adobe-stock-453589489-1e7d23ee3091.jpg")}
-            alt="Banquet hall laid out for a celebration, with set tables, floral arrangements and a buffet line"
-            loading="lazy"
-            className="h-full w-full object-cover"
-            onError={(event) => { event.currentTarget.hidden = true }}
-          />
-          <div className="pointer-events-none absolute inset-0 bg-ring/10 mix-blend-multiply" />
+    <section id="banquets" aria-labelledby="banquets-heading" className="scroll-mt-24">
+      <div className="mx-auto max-w-[1520px] px-ds-lg py-ds-3xl lg:px-ds-2xl">
+        <div className="grid grid-cols-1 gap-ds-md border-b border-foreground pb-ds-lg lg:grid-cols-12 lg:items-end lg:gap-ds-lg">
+          <span className="font-display text-[28px] leading-none text-ring lg:col-span-1">ii.</span>
+          <h2 id="banquets-heading" className="font-display text-[52px] leading-[1] tracking-[-0.02em] text-primary lg:col-span-7 xl:text-[76px]">Dignitaries Banquets</h2>
+          <p className="max-w-[26rem] font-body text-[17px] leading-[1.6] text-muted-foreground lg:col-span-4 lg:col-start-9">The hotel’s hall, for weddings, anniversaries, conferences and kitty parties.</p>
         </div>
 
-        <div className="mx-auto max-w-[1520px] lg:absolute lg:inset-x-0 lg:top-[120px] lg:px-ds-2xl">
-          <div className="relative -mt-ds-2xl px-ds-md lg:mt-0 lg:ml-auto lg:w-[560px] lg:px-0">
-            <BanquetEnquiry />
-          </div>
-        </div>
-
-        <div className="mx-auto max-w-[1520px] px-ds-lg lg:px-ds-2xl">
-          <div className="grid grid-cols-1 gap-ds-xl py-ds-2xl lg:grid-cols-12 lg:pb-ds-3xl lg:pt-[260px]">
-            <figure className="lg:col-span-4 lg:-mt-[380px]">
-              <div className="aspect-[4/5] overflow-hidden border-[6px] border-background bg-muted">
-                <img
-                  src={assetPath("mercury-stock/adobe-stock-1172414510-7a427922a7d0.jpg")}
-                  alt="Indian wedding stage dressed with flowers and warm lighting"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                  onError={(event) => { event.currentTarget.hidden = true }}
-                />
-              </div>
-              <figcaption className="mt-ds-sm font-label text-[12px] tracking-[0.08em] text-muted-foreground">Stage dressed for the evening function</figcaption>
-            </figure>
-
-            <div className="lg:col-span-6 lg:col-start-6">
-              <h3 className="font-display text-[30px] font-semibold leading-[1.17] text-primary">What families and organisers ask first</h3>
-              <dl className="mt-ds-lg border-t border-foreground">
-                <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[180px_1fr]">
-                  <dt className="font-label text-[13px] tracking-[0.1em] text-accent">WILL EVERYONE FIT?</dt>
-                  <dd className="font-body text-[17px] text-foreground">The hall takes up to 400 guests.</dd>
-                </div>
-                <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[180px_1fr]">
-                  <dt className="font-label text-[13px] tracking-[0.1em] text-accent">WHERE DO GUESTS STAY?</dt>
-                  <dd className="font-body text-[17px] text-foreground">Garden-view and executive rooms in the same building.</dd>
-                </div>
-                <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[180px_1fr]">
-                  <dt className="font-label text-[13px] tracking-[0.1em] text-accent">PARKING?</dt>
-                  <dd className="font-body text-[17px] text-foreground">Free parking at the hotel, right on NH-105.</dd>
-                </div>
-                <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[180px_1fr]">
-                  <dt className="font-label text-[13px] tracking-[0.1em] text-accent">WHO DO WE TALK TO?</dt>
-                  <dd className="font-body text-[17px] text-foreground">The hotel itself — one number, +91 92186 45030.</dd>
-                </div>
-              </dl>
+        <div className="mt-ds-xl grid grid-cols-1 gap-ds-lg sm:grid-cols-12">
+          <figure className="sm:col-span-8">
+            <div className="aspect-[4/3] overflow-hidden bg-muted lg:aspect-[16/10]">
+              <img
+                src={assetPath("mercury-stock/adobe-stock-453589489-1e7d23ee3091.jpg")}
+                alt="Banquet hall laid out with set tables, flowers and a buffet line"
+                loading="lazy"
+                className="h-full w-full object-cover"
+                onError={(event) => { event.currentTarget.hidden = true }}
+              />
             </div>
+            <figcaption className="mt-ds-sm font-label text-[12px] tracking-[0.06em] text-muted-foreground">Tables set for a reception.</figcaption>
+          </figure>
+          <figure className="sm:col-span-4">
+            <div className="aspect-[4/5] overflow-hidden bg-muted sm:aspect-auto sm:h-[calc(100%-28px)]">
+              <img
+                src={assetPath("mercury-stock/adobe-stock-1172414510-7a427922a7d0.jpg")}
+                alt="Wedding stage dressed with flowers and warm lighting"
+                loading="lazy"
+                className="h-full w-full object-cover"
+                onError={(event) => { event.currentTarget.hidden = true }}
+              />
+            </div>
+            <figcaption className="mt-ds-sm font-label text-[12px] tracking-[0.06em] text-muted-foreground">The stage, dressed for the evening.</figcaption>
+          </figure>
+        </div>
+
+        <div className="mt-ds-2xl grid grid-cols-1 gap-ds-2xl lg:grid-cols-12 lg:gap-ds-lg">
+          <div className="lg:col-span-6">
+            <p className="font-display text-[28px] leading-[1.3] text-primary xl:text-[34px]">
+              The hall seats up to 400. Family and out-of-town guests stay in the hotel’s own rooms, Passions handles the food, and every car parks free.
+            </p>
+
+            <h3 className="mt-ds-2xl font-label text-[13px] tracking-[0.12em] text-accent">WHAT FAMILIES ASK FIRST</h3>
+            <dl className="mt-ds-md border-t border-foreground">
+              <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[220px_1fr]">
+                <dt className="font-body text-[17px] font-semibold text-foreground">Will everyone fit?</dt>
+                <dd className="font-body text-[17px] text-muted-foreground">The hall takes up to 400 guests.</dd>
+              </div>
+              <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[220px_1fr]">
+                <dt className="font-body text-[17px] font-semibold text-foreground">Where do guests stay?</dt>
+                <dd className="font-body text-[17px] text-muted-foreground">Garden-view and Executive rooms, in the same hotel.</dd>
+              </div>
+              <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[220px_1fr]">
+                <dt className="font-body text-[17px] font-semibold text-foreground">Parking?</dt>
+                <dd className="font-body text-[17px] text-muted-foreground">Free, at the hotel on NH-105.</dd>
+              </div>
+              <div className="grid grid-cols-1 gap-ds-xs border-b border-border py-ds-md sm:grid-cols-[220px_1fr]">
+                <dt className="font-body text-[17px] font-semibold text-foreground">Who do we talk to?</dt>
+                <dd className="font-body text-[17px] text-muted-foreground">The front desk, on +91 92186 45030.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="lg:col-span-5 lg:col-start-8">
+            <BanquetEnquiry />
           </div>
         </div>
       </div>
