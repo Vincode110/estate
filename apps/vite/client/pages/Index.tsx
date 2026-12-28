@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion"
 import SiteHeader from "../components/SiteHeader"
 import Hero from "../components/Hero"
 import DirectEnquiry from "../components/DirectEnquiry"
@@ -10,6 +11,7 @@ import MobileBar from "../components/MobileBar"
 
 export default function Index() {
   return (
+    <MotionConfig reducedMotion="user">
     <main className="min-h-screen overflow-x-clip bg-background pb-[84px] font-body text-foreground motion-safe:scroll-smooth sm:pb-0">
       <SiteHeader />
       <Hero />
@@ -21,5 +23,6 @@ export default function Index() {
       <SiteFooter />
       <MobileBar />
     </main>
+    </MotionConfig>
   )
 }
