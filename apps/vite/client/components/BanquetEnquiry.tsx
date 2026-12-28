@@ -95,17 +95,17 @@ export default function BanquetEnquiry() {
         {errors.guests && <p id="enq-guests-err" role="alert" className="mt-ds-sm font-body text-[15px] text-warning">{errors.guests}</p>}
       </fieldset>
 
-      <div className="mt-ds-lg grid grid-cols-1 gap-ds-md sm:grid-cols-2">
+      <div className="mt-ds-lg grid grid-cols-1 items-start gap-ds-md sm:grid-cols-2">
         <div className="ds-field sm:col-span-2">
-          <label htmlFor="enq-date" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Preferred date <span className="text-primary-foreground/70">(leave blank if not fixed)</span></label>
+          <label htmlFor="enq-date" className="block whitespace-nowrap font-label text-[12px] leading-snug text-primary-foreground">Preferred date <span className="text-primary-foreground/70">(leave blank if not fixed)</span></label>
           <input id="enq-date" type="date" min={todayISO()} value={date} onChange={(e) => setDate(e.target.value)} className="ds-input min-h-12 w-full" />
         </div>
         <div className="ds-field">
-          <label htmlFor="enq-name" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Your name <span className="text-primary-foreground/70">(optional)</span></label>
+          <label htmlFor="enq-name" className="block whitespace-nowrap font-label text-[12px] leading-snug text-primary-foreground">Your name <span className="text-primary-foreground/70">(optional)</span></label>
           <input id="enq-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rajinder Thakur" className="ds-input min-h-12 w-full" />
         </div>
         <div className="ds-field">
-          <label htmlFor="enq-mobile" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Mobile <span className="text-primary-foreground/70">(optional)</span></label>
+          <label htmlFor="enq-mobile" className="block whitespace-nowrap font-label text-[12px] leading-snug text-primary-foreground">Mobile <span className="text-primary-foreground/70">(optional)</span></label>
           <input id="enq-mobile" type="tel" inputMode="tel" autoComplete="tel" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="+91" className="ds-input min-h-12 w-full" />
         </div>
       </div>

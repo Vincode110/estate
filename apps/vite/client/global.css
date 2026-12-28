@@ -510,6 +510,15 @@
   from { transform: translateY(112%); }
   to { transform: translateY(0); }
 }
+@keyframes lm-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.lm-track { animation: lm-marquee 32s linear infinite; }
+.lm-track.lm-paused { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .lm-track { animation: none !important; transform: none !important; }
+}
 
 .anim-line { display: block; overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
 .anim-line > span { display: block; }

@@ -1,7 +1,23 @@
+import { useState } from "react"
+import { Pause, Play } from "lucide-react"
 import { assetPath } from "../lib/assetPath"
 import { PHONE_DISPLAY, PHONE_TEL, WA_DATE } from "../lib/hotel"
 
+const STRIP_ITEMS = [
+  "Weddings",
+  "Anniversaries",
+  "Conferences",
+  "Kitty parties",
+  "Garden-view rooms",
+  "24×7 room service",
+  "Free parking",
+  "Passions restaurant & bar",
+]
+
 export default function Hero() {
+  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const isPaused = paused || hovered
   return (
     <section id="top" tabIndex={-1} className="relative bg-primary focus:outline-none">
       <div className="relative flex min-h-[620px] flex-col overflow-hidden bg-primary lg:min-h-[720px]">
@@ -51,38 +67,37 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="anim-rise anim-delay-3 border-t border-ring/40 py-ds-sm">
-        <ul className="mx-auto flex max-w-[1520px] flex-wrap items-center gap-x-ds-md gap-y-ds-xs px-ds-lg font-display text-[19px] leading-snug text-primary-foreground sm:gap-x-ds-lg sm:text-[22px] lg:px-ds-2xl">
-          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
-            Weddings
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
-          </li>
-          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
-            Anniversaries
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
-          </li>
-          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
-            Conferences
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
-          </li>
-          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
-            Kitty parties
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
-          </li>
-          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
-            Garden-view rooms
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
-          </li>
-          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
-            24×7 room service
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
-          </li>
-          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
-            Free parking
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
-          </li>
-          <li>Passions restaurant &amp; bar</li>
-        </ul>
+      <div
+        className="anim-rise anim-delay-3 relative flex items-center overflow-hidden border-t border-ring/40"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setHovered(true)}
+        onBlurCapture={() => setHovered(false)}
+      >
+        <p className="sr-only">Weddings, Anniversaries, Conferences, Kitty parties, Garden-view rooms, 24 by 7 room service, Free parking, Passions restaurant and bar.</p>
+        <div aria-hidden="true" className="flex-1 overflow-hidden py-ds-sm">
+          <div className={`lm-track flex w-max ${isPaused ? "lm-paused" : ""}`}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} className="flex shrink-0 items-center">
+                {STRIP_ITEMS.map((item) => (
+                  <li key={item} className="flex items-center gap-ds-md whitespace-nowrap pr-ds-md font-display text-[20px] leading-snug text-primary-foreground sm:gap-ds-lg sm:pr-ds-lg sm:text-[24px]">
+                    {item}
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-pressed={paused}
+          aria-label={paused ? "Play moving text" : "Pause moving text"}
+          className="mr-ds-md flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-primary-foreground/40 text-primary-foreground transition-colors duration-200 hover:border-ring hover:text-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mr-ds-lg"
+        >
+          {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+        </button>
       </div>
     </section>
   )

@@ -9,12 +9,12 @@ export default function Visit() {
           <h2 id="visit-heading" className="mt-ds-md font-display text-[40px] sm:text-[56px] xl:text-[76px] leading-[1] tracking-[-0.02em] text-primary-foreground">Finding us</h2>
           <p className="mt-ds-lg max-w-[34rem] font-body text-[18px] leading-[1.6] text-primary-foreground/85">Baddi-Nalagarh Road (NH-105), Kishanpura. About 20 km from Chandigarh and Panchkula, with free parking when you arrive.</p>
 
-          <div className="mt-ds-xl flex flex-col gap-ds-md sm:flex-row sm:items-center sm:gap-ds-lg">
-            <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-ds-sm rounded-md bg-ring px-ds-lg font-label text-[14px] font-medium tracking-[0.03em] text-primary transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-              <MapPin className="h-4 w-4" aria-hidden="true" />
+          <div className="mt-ds-xl flex flex-wrap items-center gap-ds-md sm:gap-ds-lg">
+            <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-ds-sm whitespace-nowrap rounded-md bg-ring px-ds-lg font-label text-[14px] font-medium text-primary transition-colors duration-200 ease-out hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+              <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
               Open in Google Maps
             </a>
-            <a href={PHONE_TEL} className="inline-flex min-h-11 items-center font-label text-[14px] text-primary-foreground underline decoration-ring underline-offset-[6px] transition-colors duration-200 ease-out hover:text-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Lost on the way? Call {PHONE_DISPLAY}</a>
+            <a href={PHONE_TEL} className="inline-flex min-h-11 items-center whitespace-nowrap font-label text-[14px] text-primary-foreground underline decoration-ring underline-offset-[6px] transition-colors duration-200 ease-out hover:text-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Lost on the way? Call&nbsp;{PHONE_DISPLAY}</a>
           </div>
         </div>
 

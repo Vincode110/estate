@@ -1,5 +1,6 @@
-import { Phone, MessageCircle } from "lucide-react"
+import { Phone } from "lucide-react"
 import { PHONE_TEL, WA_GENERAL } from "../lib/hotel"
+import WhatsAppIcon from "./WhatsAppIcon"
 
 export default function MobileBar() {
   return (
@@ -9,9 +10,9 @@ export default function MobileBar() {
           <Phone className="h-4 w-4" aria-hidden="true" />
           Call
         </a>
-        <a href={WA_GENERAL} target="_blank" rel="noreferrer" className="ds-button ds-button-primary min-h-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          WhatsApp the hotel
+        <a href={WA_GENERAL} target="_blank" rel="noreferrer" aria-label="WhatsApp the hotel" className="ds-button ds-button-primary min-h-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <WhatsAppIcon className="h-4 w-4 shrink-0" />
+          WhatsApp
         </a>
       </div>
     </div>

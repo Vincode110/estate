@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { PHONE_DISPLAY, PHONE_TEL, WA_GENERAL } from "../lib/hotel"
+import WhatsAppIcon from "./WhatsAppIcon"
 
 const SECTIONS = ["rooms", "banquets", "dining", "visit"]
 
@@ -35,12 +36,6 @@ export default function SiteHeader() {
         Skip to content
       </a>
 
-      <aside aria-label="Preview notice" className="bg-primary">
-        <p className="mx-auto max-w-[1520px] px-ds-lg py-[7px] text-center font-label text-[11px] text-primary-foreground/80 lg:px-ds-2xl">
-          Concept preview for Hotel Le Mariet, prepared by Vineet, Panchkula. Not the live website.
-        </p>
-      </aside>
-
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto grid max-w-[1520px] grid-cols-[1fr_auto] items-center gap-ds-lg px-ds-lg py-ds-sm lg:grid-cols-[1fr_auto_1fr] lg:px-ds-2xl">
           <nav aria-label="Main" className="hidden items-center gap-ds-lg lg:flex">
@@ -57,7 +52,7 @@ export default function SiteHeader() {
 
           <div className="flex items-center justify-end gap-ds-lg">
             <a href={PHONE_TEL} className="hidden min-h-11 items-center font-label text-[13px] text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary xl:flex">{PHONE_DISPLAY}</a>
-            <a href={WA_GENERAL} target="_blank" rel="noreferrer" className="ds-button ds-button-secondary hidden min-h-11 px-ds-md sm:inline-flex">WhatsApp the hotel</a>
+            <a href={WA_GENERAL} target="_blank" rel="noreferrer" aria-label="WhatsApp the hotel" className="ds-button ds-button-secondary hidden min-h-11 gap-ds-xs px-ds-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"><WhatsAppIcon className="h-4 w-4 shrink-0" />WhatsApp</a>
           </div>
         </div>
 
