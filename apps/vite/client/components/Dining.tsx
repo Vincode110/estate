@@ -3,13 +3,13 @@ import { ImageReveal, Reveal } from "./Motion"
 
 export default function Dining() {
   return (
-    <section id="dining" aria-labelledby="dining-heading" className="scroll-mt-24 bg-muted">
-      <div className="mx-auto max-w-[1520px] px-ds-lg py-ds-3xl lg:px-ds-2xl">
+    <section id="dining" aria-labelledby="dining-heading" className="scroll-mt-32 bg-muted">
+      <div className="mx-auto max-w-[1520px] px-ds-lg py-ds-2xl lg:py-ds-3xl lg:px-ds-2xl">
         <Reveal>
           <div className="grid grid-cols-1 gap-ds-md border-b border-foreground pb-ds-lg lg:grid-cols-12 lg:items-end lg:gap-ds-lg">
-            <span className="font-display text-[28px] italic leading-none text-ring lg:col-span-1">iii.</span>
-            <h2 id="dining-heading" className="font-display text-[60px] leading-[0.95] tracking-[-0.03em] text-primary lg:col-span-7 xl:text-[112px]">Passions</h2>
-            <p className="max-w-[26rem] font-body text-[17px] leading-[1.6] text-muted-foreground lg:col-span-4 lg:col-start-9">The hotel’s multi-cuisine restaurant and bar.</p>
+            <span aria-hidden="true" className="font-display text-[28px] italic leading-none text-ring lg:col-span-1">iii.</span>
+            <h2 id="dining-heading" className="font-display text-[48px] leading-[0.95] sm:text-[72px] tracking-[-0.03em] text-primary lg:col-span-7 xl:text-[112px]">Passions</h2>
+            <p className="max-w-[26rem] font-body text-[17px] leading-[1.6] text-muted-foreground lg:col-span-4 lg:col-start-9">The hotel’s multi-cuisine restaurant and bar, open to guests and visitors.</p>
           </div>
         </Reveal>
 

@@ -4,12 +4,12 @@ import { ImageReveal, Reveal } from "./Motion"
 
 export default function Rooms() {
   return (
-    <section id="rooms" aria-labelledby="rooms-heading" className="scroll-mt-24 bg-secondary">
-      <div className="mx-auto max-w-[1520px] px-ds-lg py-ds-3xl lg:px-ds-2xl">
+    <section id="rooms" aria-labelledby="rooms-heading" className="scroll-mt-32 bg-secondary">
+      <div className="mx-auto max-w-[1520px] px-ds-lg py-ds-2xl lg:py-ds-3xl lg:px-ds-2xl">
         <Reveal>
           <div className="grid grid-cols-1 gap-ds-md border-b border-foreground pb-ds-lg lg:grid-cols-12 lg:items-end lg:gap-ds-lg">
-            <span className="font-display text-[28px] italic leading-none text-ring lg:col-span-1">i.</span>
-            <h2 id="rooms-heading" className="font-display text-[60px] leading-[0.95] tracking-[-0.03em] text-primary lg:col-span-6 xl:text-[112px]">Rooms</h2>
+            <span aria-hidden="true" className="font-display text-[28px] italic leading-none text-ring lg:col-span-1">i.</span>
+            <h2 id="rooms-heading" className="font-display text-[48px] leading-[0.95] sm:text-[72px] tracking-[-0.03em] text-primary lg:col-span-6 xl:text-[112px]">Rooms</h2>
             <p className="max-w-[26rem] font-body text-[17px] leading-[1.6] text-muted-foreground lg:col-span-4 lg:col-start-9">Two kinds of room, kept clean and simple, with Wi-Fi and room service at any hour.</p>
           </div>
         </Reveal>
@@ -46,7 +46,8 @@ export default function Rooms() {
             </Reveal>
 
             <div className="mt-auto pt-ds-xl">
-              <a href={WA_ROOM_RATE} target="_blank" rel="noreferrer" className="ds-button ds-button-primary min-h-12 px-ds-lg">Ask today’s direct rate</a>
+              <a href={WA_ROOM_RATE} target="_blank" rel="noreferrer" className="ds-button ds-button-primary min-h-12 px-ds-lg">Ask today’s rate on WhatsApp</a>
+              <p className="mt-ds-sm font-body text-[15px] text-muted-foreground">The front desk replies with the price for your dates.</p>
             </div>
           </div>
         </div>

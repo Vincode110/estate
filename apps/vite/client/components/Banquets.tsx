@@ -4,12 +4,12 @@ import { Counter, ImageReveal, ParallaxImage, Reveal } from "./Motion"
 
 export default function Banquets() {
   return (
-    <section id="banquets" aria-labelledby="banquets-heading" className="scroll-mt-24">
-      <div className="mx-auto max-w-[1520px] px-ds-lg pt-ds-3xl lg:px-ds-2xl">
+    <section id="banquets" aria-labelledby="banquets-heading" className="scroll-mt-32">
+      <div className="mx-auto max-w-[1520px] px-ds-lg pt-ds-2xl lg:pt-ds-3xl lg:px-ds-2xl">
         <Reveal>
           <div className="grid grid-cols-1 gap-ds-md border-b border-foreground pb-ds-lg lg:grid-cols-12 lg:items-end lg:gap-ds-lg">
-            <span className="font-display text-[28px] italic leading-none text-ring lg:col-span-1">ii.</span>
-            <h2 id="banquets-heading" className="font-display text-[60px] leading-[0.95] tracking-[-0.03em] text-primary lg:col-span-8 xl:text-[112px]">Dignitaries <span className="italic text-accent">Banquets</span></h2>
+            <span aria-hidden="true" className="font-display text-[28px] italic leading-none text-ring lg:col-span-1">ii.</span>
+            <h2 id="banquets-heading" className="font-display text-[44px] leading-[0.95] sm:text-[72px] tracking-[-0.03em] text-primary lg:col-span-8 xl:text-[112px]">Dignitaries <span className="italic text-accent">Banquets</span></h2>
             <p className="max-w-[22rem] font-body text-[17px] leading-[1.6] text-muted-foreground lg:col-span-3 lg:col-start-10">Weddings, anniversaries, conferences and kitty parties.</p>
           </div>
         </Reveal>
@@ -26,7 +26,7 @@ export default function Banquets() {
             <p className="font-display text-[120px] leading-[0.85] tracking-[-0.04em] text-ring xl:text-[160px]">
               <Counter to={400} />
             </p>
-            <p className="mt-ds-md font-display text-[26px] leading-[1.2] text-primary-foreground">guests in one hall, rooms upstairs, and every car parks free.</p>
+            <p className="mt-ds-md font-display text-[26px] leading-[1.2] text-primary-foreground">guests in one hall, with rooms in the same hotel and free parking.</p>
           </Reveal>
         </div>
         <div className="absolute -bottom-ds-2xl right-ds-2xl hidden w-[22%] max-w-[320px] border-[8px] border-background lg:block">
@@ -39,12 +39,12 @@ export default function Banquets() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1520px] px-ds-lg py-ds-3xl lg:px-ds-2xl lg:pt-[160px]">
+      <div className="mx-auto max-w-[1520px] px-ds-lg py-ds-2xl lg:px-ds-2xl lg:pb-ds-3xl lg:pt-[160px]">
         <div className="grid grid-cols-1 gap-ds-2xl lg:grid-cols-12 lg:gap-ds-lg">
           <div className="lg:col-span-6">
             <Reveal>
               <p className="font-display text-[30px] leading-[1.3] text-primary xl:text-[38px]">
-                Family and out-of-town guests stay in the hotel’s own rooms. <span className="italic text-accent">Passions</span> handles the food. One number arranges all of it.
+                Family and out-of-town guests stay in the hotel’s own rooms. <span className="italic text-accent">Passions</span> handles the food. One number arranges all of it — send your date using the form.
               </p>
             </Reveal>
 

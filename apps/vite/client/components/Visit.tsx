@@ -1,24 +1,23 @@
 import { MapPin } from "lucide-react"
 import { motion } from "framer-motion"
 import { EASE, Reveal } from "./Motion"
-import { DIRECTIONS_URL, PHONE_DISPLAY, WA_GENERAL } from "../lib/hotel"
+import { DIRECTIONS_URL, PHONE_DISPLAY } from "../lib/hotel"
 
 export default function Visit() {
   return (
-    <section id="visit" aria-labelledby="visit-heading" className="scroll-mt-24 bg-primary text-primary-foreground">
+    <section id="visit" aria-labelledby="visit-heading" className="scroll-mt-32 bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-[1520px] grid-cols-1 gap-ds-2xl px-ds-lg py-ds-3xl lg:grid-cols-12 lg:px-ds-2xl">
         <Reveal className="lg:col-span-6">
-          <span className="font-display text-[28px] leading-none text-ring">iv.</span>
-          <h2 id="visit-heading" className="mt-ds-md font-display text-[52px] leading-[1] tracking-[-0.02em] text-primary-foreground xl:text-[112px]">Finding <span className="italic text-ring">us</span></h2>
+          <span aria-hidden="true" className="font-display text-[28px] italic leading-none text-ring">iv.</span>
+          <h2 id="visit-heading" className="mt-ds-md font-display text-[48px] leading-[1] tracking-[-0.02em] text-primary-foreground sm:text-[72px] xl:text-[112px]">Finding <span className="italic text-ring">us</span></h2>
           <p className="mt-ds-lg max-w-[34rem] font-body text-[18px] leading-[1.6] text-primary-foreground/85">Baddi–Nalagarh Road (NH-105), Kishanpura. About 20 km from Chandigarh and Panchkula, with free parking when you arrive.</p>
 
-          <div className="mt-ds-xl flex flex-col gap-ds-md sm:flex-row sm:flex-wrap">
-            <a href="tel:+919218645030" className="inline-flex min-h-12 items-center justify-center rounded-md bg-ring px-ds-lg font-label text-[14px] font-medium tracking-[0.03em] text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">Call {PHONE_DISPLAY}</a>
-            <a href={WA_GENERAL} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-md border border-primary-foreground px-ds-lg font-label text-[14px] tracking-[0.03em] text-primary-foreground hover:bg-primary-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">WhatsApp the hotel</a>
-            <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-ds-sm px-ds-md font-label text-[14px] tracking-[0.03em] text-primary-foreground underline decoration-ring underline-offset-[6px] hover:text-ring focus-visible:outline-2 focus-visible:outline-ring">
+          <div className="mt-ds-xl flex flex-col gap-ds-md sm:flex-row sm:items-center sm:gap-ds-lg">
+            <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-ds-sm rounded-md bg-ring px-ds-lg font-label text-[14px] font-medium tracking-[0.03em] text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">
               <MapPin className="h-4 w-4" aria-hidden="true" />
-              Get directions
+              Open in Google Maps
             </a>
+            <a href="tel:+919218645030" className="inline-flex min-h-11 items-center font-label text-[14px] text-primary-foreground underline decoration-ring underline-offset-[6px] hover:text-ring focus-visible:outline-2 focus-visible:outline-ring">Lost on the way? Call {PHONE_DISPLAY}</a>
           </div>
         </Reveal>
 
@@ -31,10 +30,10 @@ export default function Visit() {
               <rect x="34" y="244" width="12" height="12" fill="var(--primary-foreground)" />
               <motion.rect x="352" y="42" width="16" height="16" transform="rotate(45 360 50)" fill="var(--accent)" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.4, delay: 2.2 }} />
             </svg>
-            <div className="mt-ds-md flex items-start justify-between gap-ds-md border-t border-primary-foreground/25 pt-ds-md">
+            <div className="mt-ds-md grid grid-cols-1 gap-ds-sm border-t sm:flex sm:items-start sm:justify-between sm:gap-ds-md border-primary-foreground/25 pt-ds-md">
               <p className="font-label text-[12px] tracking-[0.1em] text-primary-foreground/85">CHANDIGARH / PANCHKULA</p>
               <p className="font-label text-[12px] tracking-[0.1em] text-ring">≈ 20 KM · NH-105</p>
-              <p className="text-right font-label text-[12px] tracking-[0.1em] text-primary-foreground">HOTEL LE MARIET, KISHANPURA</p>
+              <p className="font-label text-[12px] sm:text-right tracking-[0.1em] text-primary-foreground">HOTEL LE MARIET, KISHANPURA</p>
             </div>
           </div>
           <figcaption className="mt-ds-sm font-label text-[12px] tracking-[0.08em] text-primary-foreground/70">Schematic — not to scale</figcaption>

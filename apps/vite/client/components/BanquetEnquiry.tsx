@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react"
-import { Send } from "lucide-react"
+import { Check, Send } from "lucide-react"
 import { waLink } from "../lib/hotel"
 
 const EVENTS = ["Wedding", "Anniversary", "Kitty party", "Corporate conference", "Family celebration"]
@@ -11,7 +11,14 @@ function formatDate(value: string) {
   return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "long", year: "numeric" })
 }
 
+function todayISO() {
+  const d = new Date()
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
+  return d.toISOString().slice(0, 10)
+}
+
 export default function BanquetEnquiry() {
+  const [sent, setSent] = useState(false)
   const [eventType, setEventType] = useState("Wedding")
   const [guests, setGuests] = useState("300–400")
   const [date, setDate] = useState("")
@@ -33,14 +40,16 @@ export default function BanquetEnquiry() {
   function send(event: FormEvent) {
     event.preventDefault()
     window.open(waLink(message), "_blank", "noopener,noreferrer")
+    setSent(true)
   }
 
   return (
     <form onSubmit={send} aria-labelledby="enquiry-heading" className="bg-primary p-ds-lg text-primary-foreground sm:p-ds-xl">
       <h3 id="enquiry-heading" className="font-display text-[32px] leading-[1.1] text-primary-foreground">Is the hall free on your date?</h3>
+      <p className="mt-ds-sm font-body text-[15px] text-primary-foreground/80">Three quick choices. Nothing is booked until the hotel confirms.</p>
 
       <fieldset className="mt-ds-lg">
-        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Type of function</legend>
+        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">1. Type of function</legend>
         <div className="mt-ds-sm flex flex-wrap gap-ds-sm">
           {EVENTS.map((item, index) => (
             <button
@@ -58,7 +67,7 @@ export default function BanquetEnquiry() {
       </fieldset>
 
       <fieldset className="mt-ds-lg">
-        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Expected guests</legend>
+        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">2. Expected guests</legend>
         <div className="mt-ds-sm grid grid-cols-2 border border-primary-foreground/40 sm:grid-cols-4">
           {GUESTS.map((item, index) => (
             <button
@@ -77,15 +86,15 @@ export default function BanquetEnquiry() {
 
       <div className="mt-ds-lg grid grid-cols-1 gap-ds-md sm:grid-cols-2">
         <div className="ds-field sm:col-span-2">
-          <label htmlFor="enq-date" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Preferred date</label>
-          <input id="enq-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="ds-input min-h-12 w-full" />
+          <label htmlFor="enq-date" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">3. Preferred date <span className="text-primary-foreground/70">(leave blank if not fixed)</span></label>
+          <input id="enq-date" type="date" min={todayISO()} value={date} onChange={(e) => setDate(e.target.value)} className="ds-input min-h-12 w-full" />
         </div>
         <div className="ds-field">
-          <label htmlFor="enq-name" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Your name</label>
+          <label htmlFor="enq-name" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Your name <span className="text-primary-foreground/70">(optional)</span></label>
           <input id="enq-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rajinder Thakur" className="ds-input min-h-12 w-full" />
         </div>
         <div className="ds-field">
-          <label htmlFor="enq-mobile" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Mobile</label>
+          <label htmlFor="enq-mobile" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Mobile <span className="text-primary-foreground/70">(optional)</span></label>
           <input id="enq-mobile" type="tel" inputMode="tel" autoComplete="tel" value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="+91" className="ds-input min-h-12 w-full" />
         </div>
       </div>
@@ -94,7 +103,16 @@ export default function BanquetEnquiry() {
         <Send className="h-4 w-4" aria-hidden="true" />
         Send enquiry on WhatsApp
       </button>
-      <p className="mt-ds-md font-body text-[15px] text-primary-foreground/80">Send the date first. The hotel replies directly.</p>
+      <div aria-live="polite" className="mt-ds-md">
+        {sent ? (
+          <p className="flex items-start gap-ds-sm font-body text-[15px] text-primary-foreground">
+            <Check className="mt-[3px] h-4 w-4 shrink-0 text-ring" aria-hidden="true" />
+            <span>WhatsApp opened with your message — press send there. Nothing opened? <a href={waLink(message)} target="_blank" rel="noreferrer" className="underline decoration-ring underline-offset-4 hover:text-ring">Open it again</a> or call +91 92186 45030.</span>
+          </p>
+        ) : (
+          <p className="font-body text-[15px] text-primary-foreground/80">Opens WhatsApp with your details filled in. The hotel replies directly.</p>
+        )}
+      </div>
     </form>
   )
 }
