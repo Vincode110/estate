@@ -1,119 +1,88 @@
-import { useRef } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
 import { assetPath } from "../lib/assetPath"
-import { PHONE_DISPLAY, WA_DATE } from "../lib/hotel"
-import { EASE, Marquee } from "./Motion"
-
-const line = {
-  hidden: { y: "110%" },
-  visible: (i: number) => ({ y: "0%", transition: { duration: 1.1, delay: 0.35 + i * 0.12, ease: EASE } }),
-}
+import { PHONE_DISPLAY, PHONE_TEL, WA_DATE } from "../lib/hotel"
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"])
-  const panelY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"])
-
   return (
-    <section id="top" ref={ref} tabIndex={-1} className="relative bg-primary focus:outline-none">
-      <div className="relative min-h-[calc(100svh-140px)] overflow-hidden lg:min-h-[calc(100svh-96px)]">
-        <motion.div style={{ y: imageY }} className="absolute inset-0">
-          <motion.img
-            src={assetPath("mercury-stock/adobe-stock-470762054-f65290370445.jpg")}
-            alt="Hillside buildings among green slopes in Himachal Pradesh at golden hour"
-            className="h-full w-full object-cover"
-            fetchPriority="high"
-            initial={{ scale: 1.2 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 2.6, ease: EASE }}
-            onError={(event) => { event.currentTarget.hidden = true }}
-          />
-        </motion.div>
+    <section id="top" tabIndex={-1} className="relative bg-primary focus:outline-none">
+      <div className="relative flex min-h-[620px] flex-col overflow-hidden bg-primary lg:min-h-[720px]">
+        {/* Lowercase fetchpriority avoids React 18's unknown-prop warning; the spread keeps @types/react 18 happy, which only types fetchPriority. */}
+        <img
+          src={assetPath("mercury-stock/adobe-stock-470762054-f65290370445.jpg")}
+          alt="Hillside buildings among green slopes in Himachal Pradesh at golden hour"
+          className="anim-settle absolute inset-0 h-full w-full object-cover"
+          loading="eager"
+          decoding="async"
+          {...({ fetchpriority: "high" } as const)}
+          onError={(event) => {
+            event.currentTarget.hidden = true
+          }}
+        />
         <div className="pointer-events-none absolute inset-0 bg-primary/25" />
 
-        <div className="relative mx-auto flex min-h-[calc(100svh-140px)] max-w-[1520px] items-end justify-between gap-ds-xl px-ds-lg pb-ds-lg pt-[38vh] sm:pb-ds-xl lg:min-h-[calc(100svh-96px)] lg:px-ds-2xl lg:pb-ds-2xl lg:pt-ds-3xl">
-          <motion.div style={{ y: panelY }} className="w-full max-w-[940px]">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-              className="bg-primary p-ds-lg sm:p-ds-xl lg:p-ds-2xl"
-            >
-              <div className="flex items-center gap-ds-md">
-                <motion.div
-                  className="h-px w-16 origin-left bg-ring"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 1, delay: 0.3, ease: EASE }}
-                />
-                <p className="font-label text-[12px] tracking-[0.24em] text-ring">KISHANPURA · HIMACHAL PRADESH</p>
-              </div>
+        <div className="relative mx-auto flex w-full max-w-[1520px] flex-1 items-end justify-between gap-ds-xl px-ds-lg pb-ds-lg pt-ds-3xl sm:pb-ds-xl lg:px-ds-2xl lg:pb-ds-2xl">
+          <div className="anim-rise w-full max-w-[940px] bg-primary p-ds-lg sm:p-ds-xl lg:p-ds-2xl">
+            <h1 className="font-display text-[40px] leading-[1.02] tracking-[-0.02em] text-primary-foreground sm:text-[64px] xl:text-[84px]">
+              <span className="anim-line"><span>Celebrate, </span></span>
+              <span className="anim-line"><span>stay the night, </span></span>
+              <span className="anim-line"><span className="text-ring">right on NH-105.</span></span>
+            </h1>
 
-              <h1 className="mt-ds-lg font-display text-[44px] leading-[1] tracking-[-0.025em] text-primary-foreground sm:text-[72px] xl:text-[96px]">
-                <span className="block overflow-hidden pb-[0.08em]">
-                  <motion.span className="block" custom={0} variants={line} initial="hidden" animate="visible">
-                    <span>Celebrate,</span>
-                  </motion.span>
-                </span>
-                <span className="block overflow-hidden pb-[0.08em]">
-                  <motion.span className="block" custom={1} variants={line} initial="hidden" animate="visible">
-                    <span className="italic text-ring">stay the night,</span>
-                  </motion.span>
-                </span>
-                <span className="block overflow-hidden pb-[0.08em]">
-                  <motion.span className="block" custom={2} variants={line} initial="hidden" animate="visible">
-                    <span>right on NH-105.</span>
-                  </motion.span>
-                </span>
-              </h1>
+            <p className="anim-rise anim-delay-1 mt-ds-lg max-w-[34rem] font-body text-[17px] leading-[1.6] text-primary-foreground/85">
+              Rooms, a 400-guest banquet hall and Passions restaurant, about 20 km from Chandigarh and Panchkula.
+            </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.85, ease: EASE }}
-                className="mt-ds-lg flex flex-col gap-ds-lg lg:flex-row lg:items-end lg:justify-between"
+            <div className="anim-rise anim-delay-2 mt-ds-lg flex flex-col gap-ds-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-ds-lg">
+              <a
+                href={WA_DATE}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-ring px-ds-lg font-label text-[14px] font-medium tracking-[0.03em] text-primary transition-colors duration-200 hover:bg-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
               >
-                <p className="max-w-[26rem] font-body text-[17px] leading-[1.6] text-primary-foreground/80">
-                  Rooms, a 400-guest banquet hall and Passions restaurant, about 20 km from Chandigarh and Panchkula.
-                </p>
-                <div className="flex flex-col gap-ds-sm sm:flex-row sm:items-center sm:gap-ds-lg">
-                  <a href={WA_DATE} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-md bg-ring px-ds-lg font-label text-[14px] font-medium tracking-[0.03em] text-primary transition-colors hover:bg-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">Check a date on WhatsApp</a>
-                  <a href="tel:+919218645030" className="inline-flex min-h-11 items-center font-label text-[14px] text-primary-foreground underline decoration-ring underline-offset-[6px] hover:text-ring focus-visible:outline-2 focus-visible:outline-ring">or call {PHONE_DISPLAY}</a>
-                </div>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.7, ease: EASE }}
-            className="hidden w-[280px] shrink-0 xl:block"
-          >
-            <a href="#banquets" className="group block border-t-2 border-ring bg-background p-ds-lg hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-              <span className="block font-label text-[12px] tracking-[0.16em] text-muted-foreground">DIGNITARIES BANQUETS</span>
-              <span className="mt-ds-sm block font-display text-[96px] leading-[0.9] tracking-[-0.03em] text-primary">400</span>
-              <span className="mt-ds-sm block font-body text-[15px] text-muted-foreground">guests in one hall, with rooms in the same hotel.</span>
-              <span className="mt-ds-md block font-label text-[13px] text-foreground underline decoration-ring underline-offset-4 group-hover:text-accent">See the hall</span>
-            </a>
-          </motion.div>
+                Check a date on WhatsApp
+              </a>
+              <a
+                href={PHONE_TEL}
+                className="inline-flex min-h-12 items-center font-label text-[14px] text-primary-foreground underline decoration-ring underline-offset-[6px] transition-colors duration-200 hover:text-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                or call {PHONE_DISPLAY}
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-ring/40 py-ds-sm">
-        <Marquee>
-          <ul className="flex shrink-0 items-center">
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">Weddings<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">Anniversaries<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">Conferences<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">Kitty parties<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">Garden-view rooms<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">24×7 room service<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">Free parking<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-            <li className="flex items-center gap-ds-xl pr-ds-xl font-display text-[24px] italic text-primary-foreground sm:text-[30px]">Passions restaurant &amp; bar<span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ring" /></li>
-          </ul>
-        </Marquee>
+      <div className="anim-rise anim-delay-3 border-t border-ring/40 py-ds-sm">
+        <ul className="mx-auto flex max-w-[1520px] flex-wrap items-center gap-x-ds-md gap-y-ds-xs px-ds-lg font-display text-[19px] leading-snug text-primary-foreground sm:gap-x-ds-lg sm:text-[22px] lg:px-ds-2xl">
+          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
+            Weddings
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+          </li>
+          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
+            Anniversaries
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+          </li>
+          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
+            Conferences
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+          </li>
+          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
+            Kitty parties
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+          </li>
+          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
+            Garden-view rooms
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+          </li>
+          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
+            24×7 room service
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+          </li>
+          <li className="flex items-center gap-ds-md sm:gap-ds-lg">
+            Free parking
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rotate-45 bg-ring" />
+          </li>
+          <li>Passions restaurant &amp; bar</li>
+        </ul>
       </div>
     </section>
   )

@@ -5,15 +5,15 @@ export default function SiteFooter() {
     <footer className="bg-background">
       <div className="mx-auto grid max-w-[1520px] grid-cols-1 gap-ds-xl px-ds-lg py-ds-2xl lg:grid-cols-12 lg:px-ds-2xl">
         <div className="lg:col-span-5">
-          <p className="font-display text-[32px] leading-none tracking-[0.1em] text-primary">HOTEL LE MARIET</p>
-          <address className="mt-ds-md font-body text-[17px] not-italic leading-[1.6] text-muted-foreground">Baddi–Nalagarh Road, NH-105, Kishanpura, HP</address>
+          <p className="font-display text-[32px] leading-none tracking-[0.02em] text-primary">Hotel Le Mariet</p>
+          <address className="mt-ds-md font-body text-[17px] not-italic leading-[1.6] text-muted-foreground">Baddi-Nalagarh Road, NH-105, Kishanpura, HP</address>
         </div>
         <div className="lg:col-span-4">
-          <p className="font-label text-[12px] tracking-[0.2em] text-accent">FRONT DESK</p>
+          <p className="font-display text-[24px] leading-none text-primary">Front desk</p>
           <p className="mt-ds-sm font-body text-[17px] text-foreground">
-            <a href={PHONE_TEL} className="inline-flex min-h-11 items-center underline decoration-ring underline-offset-4 hover:text-accent">{PHONE_DISPLAY}</a>
+            <a href={PHONE_TEL} className="inline-flex min-h-11 items-center underline decoration-accent underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{PHONE_DISPLAY}</a>
             <span className="px-ds-sm text-muted-foreground" aria-hidden="true">·</span>
-            <a href={BACKUP_TEL} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-accent">Backup {BACKUP_DISPLAY}</a>
+            <a href={BACKUP_TEL} className="inline-flex min-h-11 items-center text-muted-foreground hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Backup {BACKUP_DISPLAY}</a>
           </p>
         </div>
         <div className="lg:col-span-3 lg:text-right">

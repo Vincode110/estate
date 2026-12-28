@@ -9,27 +9,27 @@
 @source '../../../packages/ui/src';
 @custom-variant dark (&:is(.dark *));
 :root {
-  --background: hsl(40 42.9% 93.1%);
+  --background: hsl(84 16% 95%);
   --foreground: hsl(84 7.5% 13.1%);
-  --card: hsl(40 42.9% 93.1%);
+  --card: hsl(84 16% 95%);
   --card-foreground: hsl(84 7.5% 13.1%);
-  --popover: hsl(40 42.9% 93.1%);
+  --popover: hsl(84 16% 95%);
   --popover-foreground: hsl(84 7.5% 13.1%);
   --primary: hsl(147.7 25.5% 10%);
-  --primary-foreground: hsl(40 42.9% 93.1%);
-  --secondary: hsl(40 49.1% 89.2%);
+  --primary-foreground: hsl(84 16% 95%);
+  --secondary: hsl(84 14% 91.5%);
   --secondary-foreground: hsl(37 43.1% 21.4%);
-  --muted: hsl(40 32.4% 85.5%);
+  --muted: hsl(84 12% 88%);
   --muted-foreground: hsl(60 5.9% 33.3%);
-  --accent: hsl(18.8 56.3% 42.2%);
-  --accent-foreground: hsl(40 42.9% 93.1%);
+  --accent: hsl(352 46% 31%);
+  --accent-foreground: hsl(84 16% 95%);
   --destructive: hsl(8.2 63.2% 34.1%);
-  --destructive-foreground: hsl(40 42.9% 93.1%);
+  --destructive-foreground: hsl(84 16% 95%);
   --border: hsl(40 17.4% 66.3%);
   --input: hsl(40 17.4% 66.3%);
   --ring: hsl(37.7 40.2% 47.3%);
   --success: hsl(110.7 32.8% 26.9%);
-  --success-foreground: hsl(40 42.9% 93.1%);
+  --success-foreground: hsl(84 16% 95%);
   --warning: hsl(40.6 65.2% 68.4%);
   --warning-foreground: hsl(39.1 68.3% 19.8%);
   --radius: 5px;
@@ -477,4 +477,68 @@
     font-style: var(--font-style-mono);
     font-weight: var(--font-weight-mono);
   }
+}
+
+/* ---- base refinements ---- */
+@layer base {
+  html { scroll-behavior: smooth; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  img { background-color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- motion layer: one brass-rule / brochure language, only when motion is welcome ---- */
+@keyframes lm-settle {
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
+}
+@keyframes lm-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lm-line {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+
+.anim-line { display: block; overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
+.anim-line > span { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-settle { animation: lm-settle 1.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-rise { animation: lm-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-line > span { animation: lm-line 1.05s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-line:nth-of-type(1) > span { animation-delay: 0.16s; }
+  .anim-line:nth-of-type(2) > span { animation-delay: 0.28s; }
+  .anim-line:nth-of-type(3) > span { animation-delay: 0.40s; }
+  .anim-delay-1 { animation-delay: 0.5s; }
+  .anim-delay-2 { animation-delay: 0.64s; }
+  .anim-delay-3 { animation-delay: 0.86s; }
+
+  /* scroll-triggered: only active once JS adds .js-reveal, so content never hides without JS */
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s ease-out, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js-reveal [data-reveal][data-shown="true"] { opacity: 1; transform: none; }
+  .js-reveal .img-zoom img { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .js-reveal .img-zoom:hover img { transform: scale(1.035); }
+  .js-reveal .route-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.2s;
+  }
+  .js-reveal [data-shown="true"] .route-line { stroke-dashoffset: 0; }
 }

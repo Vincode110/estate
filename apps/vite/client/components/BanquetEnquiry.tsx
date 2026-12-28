@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react"
 import { Check, Send } from "lucide-react"
-import { waLink } from "../lib/hotel"
+import { PHONE_DISPLAY, PHONE_TEL, waLink } from "../lib/hotel"
 
 const EVENTS = ["Wedding", "Anniversary", "Kitty party", "Corporate conference", "Family celebration"]
 const GUESTS = ["Up to 100", "100–200", "200–300", "300–400"]
@@ -19,8 +19,9 @@ function todayISO() {
 
 export default function BanquetEnquiry() {
   const [sent, setSent] = useState(false)
-  const [eventType, setEventType] = useState("Wedding")
-  const [guests, setGuests] = useState("300–400")
+  const [eventType, setEventType] = useState("")
+  const [guests, setGuests] = useState("")
+  const [errors, setErrors] = useState<{ event?: string; guests?: string }>({})
   const [date, setDate] = useState("")
   const [name, setName] = useState("")
   const [mobile, setMobile] = useState("")
@@ -30,7 +31,7 @@ export default function BanquetEnquiry() {
     "",
     `Function: ${eventType}`,
     `Expected guests: ${guests}`,
-    `Preferred date: ${date ? formatDate(date) : "Not fixed yet — please share open dates"}`,
+    `Preferred date: ${date ? formatDate(date) : "Not fixed yet, please share open dates"}`,
     `Name: ${name.trim() || "____"}`,
     `Mobile: ${mobile.trim() || "____"}`,
     "",
@@ -39,6 +40,14 @@ export default function BanquetEnquiry() {
 
   function send(event: FormEvent) {
     event.preventDefault()
+    const next: { event?: string; guests?: string } = {}
+    if (!eventType) next.event = "Choose the type of function so the hotel knows what you are planning."
+    if (!guests) next.guests = "Choose an approximate guest count, even a rough range helps."
+    setErrors(next)
+    if (next.event || next.guests) {
+      setSent(false)
+      return
+    }
     window.open(waLink(message), "_blank", "noopener,noreferrer")
     setSent(true)
   }
@@ -48,8 +57,8 @@ export default function BanquetEnquiry() {
       <h3 id="enquiry-heading" className="font-display text-[32px] leading-[1.1] text-primary-foreground">Is the hall free on your date?</h3>
       <p className="mt-ds-sm font-body text-[15px] text-primary-foreground/80">Three quick choices. Nothing is booked until the hotel confirms.</p>
 
-      <fieldset className="mt-ds-lg">
-        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">1. Type of function</legend>
+      <fieldset className="mt-ds-lg" aria-describedby={errors.event ? "enq-event-err" : undefined}>
+        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Type of function</legend>
         <div className="mt-ds-sm flex flex-wrap gap-ds-sm">
           {EVENTS.map((item, index) => (
             <button
@@ -57,36 +66,38 @@ export default function BanquetEnquiry() {
               type="button"
               data-index={index}
               aria-pressed={eventType === item}
-              onClick={() => setEventType(item)}
+              onClick={() => { setEventType(item); setErrors((prev) => ({ ...prev, event: undefined })) }}
               className="min-h-11 rounded-md border border-primary-foreground/40 px-ds-md font-body text-[15px] text-primary-foreground hover:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-ring aria-pressed:bg-ring aria-pressed:text-primary"
             >
               {item}
             </button>
           ))}
         </div>
+        {errors.event && <p id="enq-event-err" role="alert" className="mt-ds-sm font-body text-[15px] text-warning">{errors.event}</p>}
       </fieldset>
 
-      <fieldset className="mt-ds-lg">
-        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">2. Expected guests</legend>
-        <div className="mt-ds-sm grid grid-cols-2 border border-primary-foreground/40 sm:grid-cols-4">
+      <fieldset className="mt-ds-lg" aria-describedby={errors.guests ? "enq-guests-err" : undefined}>
+        <legend className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Expected guests</legend>
+        <div className="mt-ds-sm grid grid-cols-2 border border-primary-foreground/40 sm:grid-cols-4 [&>button:not(:last-child)]:border-primary-foreground/40">
           {GUESTS.map((item, index) => (
             <button
               key={item}
               type="button"
               data-index={index}
               aria-pressed={guests === item}
-              onClick={() => setGuests(item)}
-              className="min-h-12 border-primary-foreground/25 px-ds-sm font-label text-[14px] text-primary-foreground not-last:border-r hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary-foreground aria-pressed:text-primary"
+              onClick={() => { setGuests(item); setErrors((prev) => ({ ...prev, guests: undefined })) }}
+              className="min-h-12 border-primary-foreground/40 px-ds-sm font-label text-[14px] text-primary-foreground not-last:border-r hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary-foreground aria-pressed:text-primary"
             >
               {item}
             </button>
           ))}
         </div>
+        {errors.guests && <p id="enq-guests-err" role="alert" className="mt-ds-sm font-body text-[15px] text-warning">{errors.guests}</p>}
       </fieldset>
 
       <div className="mt-ds-lg grid grid-cols-1 gap-ds-md sm:grid-cols-2">
         <div className="ds-field sm:col-span-2">
-          <label htmlFor="enq-date" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">3. Preferred date <span className="text-primary-foreground/70">(leave blank if not fixed)</span></label>
+          <label htmlFor="enq-date" className="font-label text-[13px] tracking-[0.08em] text-primary-foreground">Preferred date <span className="text-primary-foreground/70">(leave blank if not fixed)</span></label>
           <input id="enq-date" type="date" min={todayISO()} value={date} onChange={(e) => setDate(e.target.value)} className="ds-input min-h-12 w-full" />
         </div>
         <div className="ds-field">
@@ -107,7 +118,7 @@ export default function BanquetEnquiry() {
         {sent ? (
           <p className="flex items-start gap-ds-sm font-body text-[15px] text-primary-foreground">
             <Check className="mt-[3px] h-4 w-4 shrink-0 text-ring" aria-hidden="true" />
-            <span>WhatsApp opened with your message — press send there. Nothing opened? <a href={waLink(message)} target="_blank" rel="noreferrer" className="underline decoration-ring underline-offset-4 hover:text-ring">Open it again</a> or call +91 92186 45030.</span>
+            <span>WhatsApp opened with your message, press send there. Nothing opened? <a href={waLink(message)} target="_blank" rel="noreferrer" className="underline decoration-ring underline-offset-4 hover:text-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">Open it again</a> or call <a href={PHONE_TEL} className="underline decoration-ring underline-offset-4 hover:text-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">{PHONE_DISPLAY}</a>.</span>
           </p>
         ) : (
           <p className="font-body text-[15px] text-primary-foreground/80">Opens WhatsApp with your details filled in. The hotel replies directly.</p>

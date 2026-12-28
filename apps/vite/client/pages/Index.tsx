@@ -1,4 +1,3 @@
-import { MotionConfig } from "framer-motion"
 import SiteHeader from "../components/SiteHeader"
 import Hero from "../components/Hero"
 import DirectEnquiry from "../components/DirectEnquiry"
@@ -8,21 +7,24 @@ import Dining from "../components/Dining"
 import Visit from "../components/Visit"
 import SiteFooter from "../components/SiteFooter"
 import MobileBar from "../components/MobileBar"
+import { useScrollReveal } from "../lib/reveal"
 
 export default function Index() {
+  useScrollReveal()
+
   return (
-    <MotionConfig reducedMotion="user">
-    <main className="min-h-screen overflow-x-clip bg-background pb-[84px] font-body text-foreground motion-safe:scroll-smooth sm:pb-0">
+    <div className="min-h-screen overflow-x-clip bg-background pb-[84px] font-body text-foreground sm:pb-0">
       <SiteHeader />
-      <Hero />
-      <DirectEnquiry />
-      <Rooms />
-      <Banquets />
-      <Dining />
-      <Visit />
+      <main>
+        <Hero />
+        <DirectEnquiry />
+        <Rooms />
+        <Banquets />
+        <Dining />
+        <Visit />
+      </main>
       <SiteFooter />
       <MobileBar />
-    </main>
-    </MotionConfig>
+    </div>
   )
 }

@@ -15,7 +15,7 @@ colors:
         "700": 99 11.2% 34.9%
         "900": 110 10.9% 21.6%
       secondary:
-        "100": 40 49.1% 89.2%
+        "100": 84 14% 91.5%
         "300": 40 45.6% 69%
         "500": 37.7 40.2% 47.3%
         "700": 37.6 42.9% 34.3%
@@ -23,13 +23,13 @@ colors:
       tertiary:
         "100": 22 57.7% 89.8%
         "300": 20.4 55.3% 66.7%
-        "500": 18.8 56.3% 42.2%
+        "500": 352 46% 31%
         "700": 18.5 59.5% 31%
         "900": 18.4 60.8% 20%
     neutral:
       stone:
-        "100": 40 42.9% 93.1%
-        "300": 40 32.4% 85.5%
+        "100": 84 16% 95%
+        "300": 84 12% 88%
         "500": 40 17.4% 66.3%
         "700": 60 5.9% 33.3%
         "900": 84 7.5% 13.1%
@@ -85,10 +85,10 @@ components:
     shadow: none
   menu:
     shadow: sm
-description: "Pahadi highway estate, edited like a wedding brochure: warm stone
-  paper, deep forest green, brushed brass rules, one restrained clay accent;
-  Fraunces display, Archivo body, IBM Plex Mono utility labels; flat solid
-  colour, near-square 3–5px corners."
+description: "Pahadi highway estate, edited like a wedding brochure: pale
+  limewash paper, deep forest green, brushed brass rules, one restrained
+  rosewood accent; Fraunces display, Archivo body, IBM Plex Mono utility
+  labels; flat solid colour, near-square 3–5px corners."
 font:
   archivo:
     cssFamilyName: Archivo
