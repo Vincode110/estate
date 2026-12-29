@@ -49,7 +49,6 @@
 
   --ds-font-archivo: "Archivo", sans-serif;
   --ds-font-fraunces: "Fraunces", serif;
-  --ds-font-ibm-plex-mono: "ibm-plex-mono", sans-serif;
 }
 @theme inline {
   --color-background: var(--background);
@@ -100,7 +99,7 @@
   --text-caption: 0.875rem;
   --text-caption--line-height: 1.25;
   --text-caption--letter-spacing: 0.025em;
-  --font-caption: var(--ds-font-ibm-plex-mono);
+  --font-caption: var(--ds-font-archivo);
   --font-style-caption: normal;
   --text-display: 4.75rem;
   --text-display--line-height: 1.02;
@@ -115,22 +114,22 @@
   --text-label: 0.875rem;
   --text-label--line-height: 1.25;
   --text-label--letter-spacing: 0.025em;
-  --font-label: var(--ds-font-ibm-plex-mono);
+  --font-label: var(--ds-font-archivo);
   --font-style-label: normal;
   --text-mono: 0.875rem;
   --text-mono--line-height: 1.5;
   --text-mono--letter-spacing: normal;
-  --font-mono: var(--ds-font-ibm-plex-mono);
+  --font-mono: var(--ds-font-archivo);
   --font-style-mono: normal;
 
   --font-sans: var(--font-body);
 
   --font-weight-body: 400;
-  --font-weight-caption: 400;
+  --font-weight-caption: 500;
   --font-weight-display: 400;
   --font-weight-heading: 600;
   --font-weight-label: 500;
-  --font-weight-mono: 400;
+  --font-weight-mono: 500;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
