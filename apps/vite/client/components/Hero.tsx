@@ -91,7 +91,14 @@ export default function Hero() {
         </div>
         <button
           type="button"
-          onClick={() => setPaused((p) => !p)}
+          onClick={() => {
+            if (paused) {
+              setPaused(false)
+              setHovered(false)
+            } else {
+              setPaused(true)
+            }
+          }}
           aria-pressed={paused}
           aria-label={paused ? "Play moving text" : "Pause moving text"}
           className="mr-ds-md flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-primary-foreground/40 text-primary-foreground transition-colors duration-200 hover:border-ring hover:text-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mr-ds-lg"
